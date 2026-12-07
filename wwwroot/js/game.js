@@ -9,9 +9,15 @@ const api = {
 	armors: [],
 	inventory: [],
 	features: null,
-	selectedCharacterId: sessionStorage.getItem("terminally-online-rpg-character"),
-	selectedMonsterId: sessionStorage.getItem("terminally-online-rpg-monster"),
-	selectedDungeonId: sessionStorage.getItem("terminally-online-rpg-dungeon"),
+	selectedCharacterId: sessionStorage.getItem(
+		"terminally-online-rpg-character",
+	),
+	selectedMonsterId: sessionStorage.getItem(
+		"terminally-online-rpg-monster",
+	),
+	selectedDungeonId: sessionStorage.getItem(
+		"terminally-online-rpg-dungeon",
+	),
 };
 
 const characterArt = {
@@ -368,7 +374,9 @@ function renderCharacters() {
 					method: "DELETE",
 				});
 				if (api.selectedCharacterId === character.id) {
-					sessionStorage.removeItem("terminally-online-rpg-character");
+					sessionStorage.removeItem(
+						"terminally-online-rpg-character",
+					);
 					api.selectedCharacterId = null;
 				}
 				await refreshGame();
@@ -473,7 +481,10 @@ function renderDungeons() {
 				return;
 			}
 			api.selectedDungeonId = dungeon.id;
-			sessionStorage.setItem("terminally-online-rpg-dungeon", dungeon.id);
+			sessionStorage.setItem(
+				"terminally-online-rpg-dungeon",
+				dungeon.id,
+			);
 			select.value = dungeon.id;
 			renderDungeons();
 		};
@@ -491,7 +502,10 @@ function renderDungeons() {
 		)
 			return;
 		api.selectedDungeonId = select.value;
-		sessionStorage.setItem("terminally-online-rpg-dungeon", select.value);
+		sessionStorage.setItem(
+			"terminally-online-rpg-dungeon",
+			select.value,
+		);
 		renderDungeons();
 	};
 }
@@ -544,8 +558,9 @@ function renderWeapons() {
 			);
 			await refreshGame();
 		} catch (exception) {
-			select.disabled = false;
 			showMessage(exception.message, true);
+		} finally {
+			select.disabled = false;
 		}
 	};
 	renderGearArt();
@@ -955,7 +970,9 @@ async function chooseLoot(result) {
 	const countdown = byId("loot-countdown");
 	let selectLoot;
 	root.replaceChildren();
-	autoLoot.checked = localStorage.getItem("terminally-online-rpg-auto-loot") !== "false";
+	autoLoot.checked =
+		localStorage.getItem("terminally-online-rpg-auto-loot") !==
+		"false";
 	for (const [index, item] of result.lootChoices.entries()) {
 		const card = document.createElement("article");
 		card.className = "loot-card";
@@ -1086,7 +1103,10 @@ async function chooseLoot(result) {
 		};
 		selectLoot = claimLoot;
 		autoLoot.onchange = () => {
-			localStorage.setItem("terminally-online-rpg-auto-loot", String(autoLoot.checked));
+			localStorage.setItem(
+				"terminally-online-rpg-auto-loot",
+				String(autoLoot.checked),
+			);
 			startCountdown();
 		};
 		startCountdown();
