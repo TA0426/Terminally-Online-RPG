@@ -21,4 +21,22 @@ public class LootTierRules()
             return weaponTier;
         }
     }
+    public static int GetArmorTier(int armorDefense)
+    {
+        if (armorDefense <= 3)
+        {
+            int armorTier = 1;
+            return armorTier;
+        }
+        else if (armorDefense <= 7)
+        {
+            int armorTier = 2;
+            return armorTier;
+        }
+        else
+        {
+            int armorTier = 3;
+            return armorTier;
+        }
+    }
 }
