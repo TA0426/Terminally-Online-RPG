@@ -108,7 +108,7 @@ public class GameService(
                 var armors = await database.Armors.AsNoTracking().ToListAsync();
                 var pool = swords.Where(item => LootTierRules.GetWeaponTier(item.Damage) == tier)
                     .Select(item => new LootChoice("weapon", item.Id, item.Name, "", 1, item.Damage, 0, 0, item.AsciiArt))
-                    .Concat(armors.Where(item => (item.Defense <= 3 ? 1 : item.Defense <= 7 ? 2 : 3) == tier)
+                    .Concat(armors.Where(item => LootTierRules.GetArmorTier(item.Defense) == tier)
                         .Select(item => new LootChoice("armor", item.Id, item.Name, item.Slot, 1, 0, item.Defense, item.SwordDamageBonus, item.AsciiArt)))
                     .OrderBy(_ => Random.Shared.Next()).Take(3).ToList();
                 if (pool.Count == 3)
@@ -296,7 +296,7 @@ public class GameService(
         var armors = await database.Armors.AsNoTracking().ToListAsync();
         var options = swords.Where(item => LootTierRules.GetWeaponTier(item.Damage) == tier)
             .Select(item => new LootChoice("weapon", item.Id, item.Name, "", 1, item.Damage, 0, 0, item.AsciiArt))
-            .Concat(armors.Where(item => (item.Defense <= 3 ? 1 : item.Defense <= 7 ? 2 : 3) == tier)
+            .Concat(armors.Where(item => LootTierRules.GetArmorTier(item.Defense) == tier)
                 .Select(item => new LootChoice("armor", item.Id, item.Name, item.Slot, 1, 0, item.Defense, item.SwordDamageBonus, item.AsciiArt)))
             .OrderBy(_ => Random.Shared.Next()).Take(3).ToList();
         if (options.Count < 3) return null;
