@@ -47,4 +47,7 @@ jobs:
       - name: Test
         env:
           ConnectionStrings__DefaultConnection: "Host=localhost;Port=5432;Database=rpg_test;Username=rpg_test;Password=local-ci-only"
+          Jwt__Key: "test-only-public-jwt-signing-key-for-ci"
+          Jwt__Issuer: "terminally-online-ci"
+          Jwt__Audience: "terminally-online-ci"
         run: dotnet test TerminallyOnlineRpg.slnx --no-build --verbosity normal
