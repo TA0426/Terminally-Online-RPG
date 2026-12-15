@@ -440,32 +440,58 @@ select:focus-visible {
 
 .window-controls {
 	display: flex;
-	gap: 3px;
+	gap: 2px;
 	flex-shrink: 0;
 }
 
 .window-controls button {
-	box-sizing: border-box;
+	appearance: none;
 	display: grid;
 	place-items: center;
-	width: 22px;
-	height: 22px;
+	box-sizing: border-box;
+	width: 28px;
+	height: 28px;
 	padding: 0;
-	background: #b8b8b8;
-	border: 2px outset #ddd;
+	border: 0;
 	border-radius: 0;
+	background: #c0c0c0;
 	color: #000;
-	font: bold 16px/1 Arial, sans-serif;
+	box-shadow:
+	  inset 1px 1px #fff, inset -1px -1px #111,
+	  inset 2px 2px #dfdfdf, inset -2px -2px #808080;
 	cursor: pointer;
 }
 
-.window-controls button:last-child {
-	margin-left: 3px;
+.window-controls button::before {
+	content: "";
+	box-sizing: border-box;
+	width: 14px;
+	height: 14px;
+}
+
+.window-controls [data-window-action="minimize"]::before {
+	border-bottom: 4px solid;
+}
+
+.window-controls [data-window-action="maximize"]::before {
+	border: 2px solid;
+	border-top-width: 4px;
+}
+
+.window-controls [data-window-action="close"]::before {
+	background: currentColor;
+	clip-path: polygon(0 12%, 12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%,
+	  100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%);
 }
 
 .window-controls button:active {
-	border-style: inset;
-	padding: 2px 0 0 2px;
+	box-shadow:
+	  inset 1px 1px #111, inset -1px -1px #fff,
+	  inset 2px 2px #808080, inset -2px -2px #dfdfdf;
+}
+
+.window-controls button:active::before {
+	transform: translate(1px, 1px);
 }
 
 .window-controls button:focus-visible {
