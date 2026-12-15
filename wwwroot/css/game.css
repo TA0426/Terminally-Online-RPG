@@ -423,6 +423,7 @@ select:focus-visible {
 }
 .terminal-titlebar {
 	display: flex;
+	justify-content: space-between;
 	align-items: center;
 	letter-spacing: 0.03em;
 	gap: 12px;
@@ -431,11 +432,6 @@ select:focus-visible {
 	background: linear-gradient(90deg, #202020, #484848);
 	color: #fff;
 	font: bold 12px Tahoma, Arial, sans-serif;
-}
-
-.terminal-titlebar .terminal-live {
-	margin-left: auto;
-	font-size: 10px;
 }
 
 .window-controls {
@@ -449,8 +445,8 @@ select:focus-visible {
 	display: grid;
 	place-items: center;
 	box-sizing: border-box;
-	width: 28px;
-	height: 28px;
+	width: 32px;
+	height: 32px;
 	padding: 0;
 	border: 0;
 	border-radius: 0;
@@ -465,8 +461,8 @@ select:focus-visible {
 .window-controls button::before {
 	content: "";
 	box-sizing: border-box;
-	width: 14px;
-	height: 14px;
+	width: 16px;
+	height: 16px;
 }
 
 .window-controls [data-window-action="minimize"]::before {
@@ -497,9 +493,6 @@ select:focus-visible {
 .window-controls button:focus-visible {
 	outline: 1px dotted #000;
 	outline-offset: -4px;
-}
-.terminal-live {
-	color: var(--green);
 }
 .terminal-content {
 	padding: 22px;
