@@ -422,30 +422,81 @@ select:focus-visible {
 	border-color: #394532;
 }
 .terminal-titlebar {
-	height: 42px;
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	padding: 0 14px;
-	background: #1a2117;
-	color: #8b9780;
-	font-size: 9px;
+	letter-spacing: 0.03em;
+	gap: 12px;
+	min-height: 42px;
+	padding: 4px 6px 4px 12px;
+	background: linear-gradient(90deg, #202020, #484848);
+	color: #fff;
+	font: bold 12px Tahoma, Arial, sans-serif;
 }
-.window-dots {
+
+.terminal-titlebar .terminal-live {
+	margin-left: auto;
+	font-size: 10px;
+}
+
+.window-controls {
 	display: flex;
-	gap: 5px;
+	gap: 2px;
+	flex-shrink: 0;
 }
-.window-dots i {
-	width: 7px;
-	height: 7px;
-	border-radius: 100%;
-	background: #ff7777;
+
+.window-controls button {
+	appearance: none;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: #c0c0c0;
+	color: #000;
+	box-shadow:
+	  inset 1px 1px #fff, inset -1px -1px #111,
+	  inset 2px 2px #dfdfdf, inset -2px -2px #808080;
+	cursor: pointer;
 }
-.window-dots i:nth-child(2) {
-	background: #ffbb69;
+
+.window-controls button::before {
+	content: "";
+	box-sizing: border-box;
+	width: 14px;
+	height: 14px;
 }
-.window-dots i:nth-child(3) {
-	background: #b8f36b;
+
+.window-controls [data-window-action="minimize"]::before {
+	border-bottom: 4px solid;
+}
+
+.window-controls [data-window-action="maximize"]::before {
+	border: 2px solid;
+	border-top-width: 4px;
+}
+
+.window-controls [data-window-action="close"]::before {
+	background: currentColor;
+	clip-path: polygon(0 12%, 12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%,
+	  100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%);
+}
+
+.window-controls button:active {
+	box-shadow:
+	  inset 1px 1px #111, inset -1px -1px #fff,
+	  inset 2px 2px #808080, inset -2px -2px #dfdfdf;
+}
+
+.window-controls button:active::before {
+	transform: translate(1px, 1px);
+}
+
+.window-controls button:focus-visible {
+	outline: 1px dotted #000;
+	outline-offset: -4px;
 }
 .terminal-live {
 	color: var(--green);
@@ -692,7 +743,9 @@ body {
 	border-radius: 0;
 	box-shadow: none;
 }
-.terminal-titlebar,
+.terminal-panel {
+	border: 3px outset #666;
+}
 .character-card,
 .monster-card,
 .icon-button,
