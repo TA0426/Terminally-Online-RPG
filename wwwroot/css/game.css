@@ -151,7 +151,7 @@ select:focus-visible {
 		visibility: hidden;
 	}
 }
-.auth-panel {
+.auth-panel form {
 	padding: 30px;
 	display: flex;
 	flex-direction: column;
@@ -736,6 +736,7 @@ body {
 	border-radius: 0;
 	box-shadow: none;
 }
+.auth-panel,
 .terminal-panel {
 	border: 3px outset #666;
 }
