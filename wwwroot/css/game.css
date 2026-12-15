@@ -422,30 +422,55 @@ select:focus-visible {
 	border-color: #394532;
 }
 .terminal-titlebar {
-	height: 42px;
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	padding: 0 14px;
-	background: #1a2117;
-	color: #8b9780;
-	font-size: 9px;
+	letter-spacing: 0.03em;
+	gap: 12px;
+	min-height: 42px;
+	padding: 4px 6px 4px 12px;
+	background: linear-gradient(90deg, #202020, #484848);
+	color: #fff;
+	font: bold 12px Tahoma, Arial, sans-serif;
 }
-.window-dots {
+
+.terminal-titlebar .terminal-live {
+	margin-left: auto;
+	font-size: 10px;
+}
+
+.window-controls {
 	display: flex;
-	gap: 5px;
+	gap: 3px;
+	flex-shrink: 0;
 }
-.window-dots i {
-	width: 7px;
-	height: 7px;
-	border-radius: 100%;
-	background: #ff7777;
+
+.window-controls button {
+	box-sizing: border-box;
+	display: grid;
+	place-items: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	background: #b8b8b8;
+	border: 2px outset #ddd;
+	border-radius: 0;
+	color: #000;
+	font: bold 16px/1 Arial, sans-serif;
+	cursor: pointer;
 }
-.window-dots i:nth-child(2) {
-	background: #ffbb69;
+
+.window-controls button:last-child {
+	margin-left: 3px;
 }
-.window-dots i:nth-child(3) {
-	background: #b8f36b;
+
+.window-controls button:active {
+	border-style: inset;
+	padding: 2px 0 0 2px;
+}
+
+.window-controls button:focus-visible {
+	outline: 1px dotted #000;
+	outline-offset: -4px;
 }
 .terminal-live {
 	color: var(--green);
@@ -692,7 +717,9 @@ body {
 	border-radius: 0;
 	box-shadow: none;
 }
-.terminal-titlebar,
+.terminal-panel {
+	border: 3px outset #666;
+}
 .character-card,
 .monster-card,
 .icon-button,
