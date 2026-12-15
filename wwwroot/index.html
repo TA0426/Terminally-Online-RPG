@@ -8,7 +8,7 @@
 		/>
 		<meta name="theme-color" content="#11150f" />
 		<title>Terminally Online RPG</title>
-		<link rel="stylesheet" href="css/game.css?v=20261215-1" />
+		<link rel="stylesheet" href="css/game.css?v=20261215-2" />
 		<script src="js/game.js?v=20261023-15" defer></script>
 	</head>
 	<body>
@@ -62,50 +62,59 @@
   _|____|_</pre
 					>
 				</div>
-				<form id="auth-form" class="panel auth-panel">
-					<p class="eyebrow" id="auth-mode-label">PLAYER ACCESS</p>
-					<h2 id="auth-title">Log in</h2>
-					<label for="username">Username</label>
-					<input
-						id="username"
-						name="userName"
-						autocomplete="username"
-						minlength="3"
-						maxlength="32"
-						required
-					/>
-					<label for="password">Password</label>
-					<input
-						id="password"
-						name="password"
-						type="password"
-						autocomplete="current-password"
-						minlength="1"
-						maxlength="128"
-						required
-					/>
-					<p id="password-hint" class="field-hint" hidden>
-						Use at least 5 characters for a new account.
-					</p>
-					<button
-						class="primary-button"
-						type="submit"
-						id="auth-submit"
-					>
-						ENTER THE DUNGEON
-					</button>
-					<p id="auth-error" class="error-message" role="alert"></p>
-					<p class="switch-mode">
-						<span id="switch-prompt">New around here?</span>
+				<div class="panel auth-panel">
+					<div class="terminal-titlebar">
+						<span id="auth-mode-label">PLAYER ACCESS</span>
+						<div class="window-controls">
+							<button type="button" data-window-action="minimize" aria-label="Minimize"></button>
+							<button type="button" data-window-action="maximize" aria-label="Maximize"></button>
+							<button type="button" data-window-action="close" aria-label="Close"></button>
+						</div>
+					</div>
+					<form id="auth-form">
+						<h2 id="auth-title">Log in</h2>
+						<label for="username">Username</label>
+						<input
+							id="username"
+							name="userName"
+							autocomplete="username"
+							minlength="3"
+							maxlength="32"
+							required
+						/>
+						<label for="password">Password</label>
+						<input
+							id="password"
+							name="password"
+							type="password"
+							autocomplete="current-password"
+							minlength="1"
+							maxlength="128"
+							required
+						/>
+						<p id="password-hint" class="field-hint" hidden>
+							Use at least 5 characters for a new account.
+						</p>
 						<button
-							id="switch-auth"
-							class="text-button"
-							type="button"
+							class="primary-button"
+							type="submit"
+							id="auth-submit"
 						>
-							Create an account
+							ENTER THE DUNGEON
 						</button>
-					</p>
-				</form>
+						<p id="auth-error" class="error-message" role="alert"></p>
+						<p class="switch-mode">
+							<span id="switch-prompt">New around here?</span>
+							<button
+								id="switch-auth"
+								class="text-button"
+								type="button"
+							>
+								Create an account
+							</button>
+						</p>
+					</form>
+				</div>
 			</section>
 
 			<section id="game-screen" hidden>
